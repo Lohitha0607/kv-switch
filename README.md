@@ -2,6 +2,8 @@
 
 **Switch to a bigger model mid-conversation without re-reading the conversation.**
 
+🔀 **Try it:** [Hugging Face Space](https://huggingface.co/spaces/loh0607/kv-switch) (free CPU, slow) · 📦 **Maps:** [loh0607/kv-switch-maps](https://huggingface.co/loh0607/kv-switch-maps)
+
 You start a chat on a small, fast model. Halfway through you want a bigger one. Normally the big model has to
 re-read (prefill) the whole history. kv-switch instead **translates the small model's KV cache** (its memory of the
 conversation) into the big model's format with small learned per-layer maps, and the big model carries on from there.
@@ -59,7 +61,9 @@ Switching costs only the translation, because in a real switch the small model's
 ```python
 from kv_switch import Switcher
 
-s = Switcher("Qwen/Qwen3-0.6B", "Qwen/Qwen3-1.7B", maps="maps/qwen3-0.6b_to_1.7b.pt")
+from huggingface_hub import hf_hub_download
+maps = hf_hub_download("loh0607/kv-switch-maps", "qwen3-0.6b_to_1.7b.w2.pt")
+s = Switcher("Qwen/Qwen3-0.6B", "Qwen/Qwen3-1.7B", maps=maps)
 s.chat("I'm planning a 5-day trip to Japan in April with my sister...")   # small model answers
 s.switch()                                                              # translate the cache (~6x faster than re-reading)
 s.chat("Now give me a day-by-day plan")                                 # big model answers
