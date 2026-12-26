@@ -1,0 +1,11 @@
+{
+ "small": "Qwen/Qwen3-1.7B",
+ "big": "Qwen/Qwen3-4B",
+ "nfit": 60,
+ "ntest": 32,
+ "loss_reread": 2.0031,
+ "loss_translated": 2.6741,
+ "loss_no_history": 3.0701,
+ "gap_closed": 0.371,
+ "top1_agreement_with_reread": 0.7103
+}

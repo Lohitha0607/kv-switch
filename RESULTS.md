@@ -57,3 +57,15 @@ Next: the 6-critical-layer hybrid as a real speedup (recompute only those layers
 - kv_switch/connector.py (LMCache-style cross-model KV connector) + examples/server_demo.py: 1.7B request of 1,042 tokens
   reused 1,024 translated tokens from 0.6B: prefill 0.576 s -> 0.210 s (2.7x, includes the 18 new tokens).
 - app.py: Gradio web demo (switch by translate or by re-read, shows timing).
+
+## Day 3c (26 Dec): a deeper receiver, Qwen3-1.7B -> Qwen3-4B (28 -> 36 layers; exp5/exp6, low-memory: models loaded one at a time)
+32 held-out chats (256 history, 64 continuation). Re-read 2.003, no history 3.070.
+| maps | fit chats | translated loss | gap closed |
+|---|---|---|---|
+| one sender layer per receiver layer (relative depth) | 60 | 2.674 | 37.1% |
+| same | 180 | 2.658 | 38.6% (data is not the limit) |
+| **two neighbouring sender layers per receiver layer (concatenated)** | 180 | **2.458** | **57.4%** |
+Same-shape pair 0.6B -> 1.7B for comparison: 69% (re-verified with the generalized code: 69.1%, top-1 agreement 74%).
+Loading both models at once thrashed the 17 GB Mac (90 min, unfinished); loading them one at a time finished in ~3 min.
+- Library `window=2` (2 sender layers per receiver layer) on the same-depth pair 0.6B -> 1.7B: gap closed 69% -> 78.5%,
+  top-1 agreement 74% -> 78.6%; switch at 256 tokens 3.9x -> 2.35x faster than re-read (more translation work).

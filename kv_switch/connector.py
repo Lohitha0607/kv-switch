@@ -68,7 +68,7 @@ class CrossModelConnector:
         src, cache = payload
         cache = _slice(cache, n)
         if kind == "translated":
-            cache = translate_cache(cache, self.maps[(src, model)], self.models[model])
+            cache = translate_cache(cache, self.maps[(src, model)], self.models[model], sender=self.models[src])
         return cache
 
     def save_kv(self, model: str, ids: list[int], cache):

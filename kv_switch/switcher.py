@@ -5,7 +5,7 @@ import time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from .maps import check_compatible, translate_cache
+from .maps import check_compatible, load_maps, translate_cache
 
 
 def _sync(device):
@@ -30,7 +30,7 @@ class Switcher:
         self.small = AutoModelForCausalLM.from_pretrained(small, dtype=dtype).to(self.device).eval()
         self.big = AutoModelForCausalLM.from_pretrained(big, dtype=dtype).to(self.device).eval()
         check_compatible(self.small, self.big)
-        self.W = (torch.load(maps) if isinstance(maps, str) else maps).float().to(self.device)
+        self.maps = load_maps(maps, self.device)      # (W, layer_map)
         self.model, self.active = self.small, "small"
         self.ids: list[int] = []          # every token of the conversation so far
         self.cache = None                 # KV cache of self.model covering self.ids
@@ -80,7 +80,7 @@ class Switcher:
             raise RuntimeError("already on the big model")
         _sync(self.device); t = time.perf_counter()
         if mode == "translate":
-            cache = translate_cache(self.cache, self.W, self.big)
+            cache = translate_cache(self.cache, self.maps, self.big, sender=self.small)
         elif mode == "reprefill":
             # the last token stays out of the cache so the next _feed sees consistent positions
             cache = self.big(input_ids=torch.tensor([self.ids], device=self.device), use_cache=True).past_key_values

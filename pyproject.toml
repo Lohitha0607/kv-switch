@@ -1,6 +1,6 @@
 [project]
 name = "kv-switch"
-version = "0.1.0"
+version = "0.2.0"
 description = "Switch to a bigger model mid-conversation by translating the smaller model's KV cache instead of re-reading the history."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -9,6 +9,9 @@ dependencies = ["torch>=2.4", "transformers>=4.56"]
 
 [project.optional-dependencies]
 demo = ["gradio>=5", "datasets"]
+
+[project.scripts]
+kv-switch = "kv_switch.cli:main"
 
 [tool.setuptools]
 packages = ["kv_switch"]

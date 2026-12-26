@@ -9,7 +9,19 @@ conversation) into the big model's format with small learned per-layer maps, and
 Today's tools reuse KV caches only for the *same* model (prefix caching in llama.cpp / Ollama, LMCache for vLLM).
 kv-switch reuses them **across models**.
 
-## Results (Qwen3-0.6B -> Qwen3-1.7B)
+## Results at a glance
+
+| pair | maps | share of the gap closed (no history -> re-read) |
+|---|---|---|
+| Qwen3-0.6B -> 1.7B (same depth) | 1 sender layer per layer | 69% |
+| Qwen3-0.6B -> 1.7B | **2 neighbouring sender layers** | **78.5%** |
+| Qwen3-1.7B -> 4B (28 -> 36 layers) | 1 sender layer per layer | 39% |
+| Qwen3-1.7B -> 4B | **2 neighbouring sender layers** | **57%** |
+
+Two layers per map is better but does twice the translation work (0.6B -> 1.7B at 256 tokens: 3.9x -> 2.4x faster
+than re-reading). Choose with `kv-switch fit --window 1|2` (default: 1 for equal depth, 2 for a deeper receiver).
+
+## Results in detail (Qwen3-0.6B -> Qwen3-1.7B, one layer per map)
 
 The two models share a tokenizer, RoPE, layer count (28), KV heads (8) and head size (128), so their caches have
 identical shapes. Quality is the big model's next-token loss on 64 held-out UltraChat conversations
@@ -54,12 +66,15 @@ s.chat("Now give me a day-by-day plan")                                 # big mo
 s.switch(mode="reprefill")  # (on a fresh Switcher) the exact but slower baseline, for comparison
 ```
 
-Fit maps for another compatible pair:
+Fit and evaluate maps for another pair that shares a tokenizer (any sizes of one family):
 
-```python
-from kv_switch import fit_maps
-W = fit_maps(small_model, big_model, list_of_token_id_tensors)   # closed form, minutes on a laptop
+```bash
+kv-switch fit  --small Qwen/Qwen3-1.7B --big Qwen/Qwen3-4B --window 2 --out maps/qwen3-1.7b_to_4b.pt
+kv-switch eval --small Qwen/Qwen3-1.7B --big Qwen/Qwen3-4B --maps maps/qwen3-1.7b_to_4b.pt
 ```
+
+On a 17 GB laptop, a pair that doesn't fit in memory together can be fitted with `exp5_lowmem_pair.py`
+(the small model runs first, then is freed before the big one loads).
 
 Web demo: `pip install -e ".[demo]" && python app.py`
 
@@ -80,8 +95,8 @@ prototype on Hugging Face transformers; inside vLLM it would implement the same 
 
 ## Limits (honest)
 
-- One model pair so far. Both models must share tokenizer, RoPE, head size and KV head count; different layer
-  counts (e.g. Qwen3-4B, 36 layers) need a layer alignment that is not done yet.
+- Two model pairs so far (Qwen3 0.6B -> 1.7B, 1.7B -> 4B). The models must share a tokenizer; layer counts, KV
+  heads, head sizes and RoPE may differ (layers are aligned by relative depth). A deeper receiver recovers less (57%).
 - Translated quality closes 69% of the gap, not 100%. In the demo chat the big model kept most details but repeated
   one detail the small model had got wrong, and produced one garbled word.
 - It needs access to the caches, so it works for self-hosted open models, not closed APIs.
