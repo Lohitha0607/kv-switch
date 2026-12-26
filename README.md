@@ -1,0 +1,103 @@
+# kv-switch
+
+**Switch to a bigger model mid-conversation without re-reading the conversation.**
+
+You start a chat on a small, fast model. Halfway through you want a bigger one. Normally the big model has to
+re-read (prefill) the whole history. kv-switch instead **translates the small model's KV cache** (its memory of the
+conversation) into the big model's format with small learned per-layer maps, and the big model carries on from there.
+
+Today's tools reuse KV caches only for the *same* model (prefix caching in llama.cpp / Ollama, LMCache for vLLM).
+kv-switch reuses them **across models**.
+
+## Results (Qwen3-0.6B -> Qwen3-1.7B)
+
+The two models share a tokenizer, RoPE, layer count (28), KV heads (8) and head size (128), so their caches have
+identical shapes. Quality is the big model's next-token loss on 64 held-out UltraChat conversations
+(256-token history, 64-token continuation). Lower is better.
+
+| big model continues from | loss | share of the gap closed |
+|---|---|---|
+| its own cache (re-reading the history) | 2.145 | 100% |
+| **small model's cache, translated by kv-switch** | **2.429** | **69%** |
+| no history at all | 3.062 | 0% |
+| small model's cache plugged in as-is | 4.255 | worse than no history |
+
+- **Naive reuse fails.** Even with identical shapes, plugging the small model's cache in is worse than no history.
+- **A linear map per layer fixes most of it.** Fitted in closed form (ridge regression) on 100 conversations in about
+  35 s on a MacBook; more data does not help (400 conversations: same 69%).
+- **Six layers matter most.** Translating only one layer at a time, layers 16-21 hurt most. Using the big model's own
+  cache for the six most critical layers (and translated caches elsewhere) reaches loss 2.140, as good as re-reading.
+  (That hybrid still needs the big model's earlier layers, so it is a quality bound, not yet a speed-up.)
+
+### Speed
+
+Switching costs only the translation, because in a real switch the small model's cache already exists.
+
+| history | big model re-reads | translate the cache | speed-up |
+|---|---|---|---|
+| 256 tokens | 0.118 s | 0.021 s | 5.6x |
+| 1,024 tokens | 0.457 s | 0.082 s | 5.6x |
+| 4,096 tokens | 2.032 s | 0.340 s | 6.0x |
+
+(MacBook GPU, bf16, batch 1, median of 5 runs.) In a real two-turn chat (308 tokens of history), the switch took
+0.085 s instead of 0.388 s, and the big model still knew the trip details from earlier in the chat.
+
+## Use it
+
+```python
+from kv_switch import Switcher
+
+s = Switcher("Qwen/Qwen3-0.6B", "Qwen/Qwen3-1.7B", maps="maps/qwen3-0.6b_to_1.7b.pt")
+s.chat("I'm planning a 5-day trip to Japan in April with my sister...")   # small model answers
+s.switch()                                                              # translate the cache (~6x faster than re-reading)
+s.chat("Now give me a day-by-day plan")                                 # big model answers
+s.switch(mode="reprefill")  # (on a fresh Switcher) the exact but slower baseline, for comparison
+```
+
+Fit maps for another compatible pair:
+
+```python
+from kv_switch import fit_maps
+W = fit_maps(small_model, big_model, list_of_token_id_tensors)   # closed form, minutes on a laptop
+```
+
+Web demo: `pip install -e ".[demo]" && python app.py`
+
+## Server prototype: a cross-model KV connector
+
+`kv_switch/connector.py` follows the way LMCache plugs into vLLM: before prefill, the server asks the connector how
+many prompt tokens it already has KV for, loads them, and stores new KV afterwards. LMCache only answers for the same
+model. This connector also answers when the stored prefix came from a *different* compatible model, by translating
+it. `examples/server_demo.py` serves a conversation on 0.6B and the next request on 1.7B:
+
+| 1.7B request (1,042 tokens: 1,024 of history + a follow-up question) | KV reused | prefill time |
+|---|---|---|
+| no connector (re-read everything, today's default) | 0 | 0.576 s |
+| **cross-model connector** | **1,024 (translated from 0.6B)** | **0.210 s (2.7x faster)** |
+
+It is a standalone
+prototype on Hugging Face transformers; inside vLLM it would implement the same three steps against paged KV blocks.
+
+## Limits (honest)
+
+- One model pair so far. Both models must share tokenizer, RoPE, head size and KV head count; different layer
+  counts (e.g. Qwen3-4B, 36 layers) need a layer alignment that is not done yet.
+- Translated quality closes 69% of the gap, not 100%. In the demo chat the big model kept most details but repeated
+  one detail the small model had got wrong, and produced one garbled word.
+- It needs access to the caches, so it works for self-hosted open models, not closed APIs.
+- Timings are on a MacBook GPU; server GPUs will differ.
+
+## Related work
+
+- DroidSpeak (arXiv 2411.02820): reuses KV caches across fine-tunes of the **same** architecture by recomputing ~11%
+  of "critical" layers.
+- Cache-to-Cache / C2C (ICLR 2026): projects one model's cache into another's and fuses it with the receiver's own
+  cache, so the receiver still prefills; the goal is better collaboration than text.
+- LMCache (vLLM) and prefix caching (llama.cpp, Ollama): reuse caches for the same model only.
+
+## Reproduce
+
+`exp1_baselines.py` (no history / naive reuse), `exp2_ridge.py` (fit + evaluate maps), `exp3_layers.py` (which layers
+matter), `exp4_speed.py` (timing). Full numbers: [RESULTS.md](RESULTS.md).
+
+MIT license.

@@ -1,0 +1,59 @@
+# kv-switch results
+
+Receiver Qwen3-1.7B continues 64 held-out UltraChat conversations (256-token context, 64-token continuation).
+Sender Qwen3-0.6B (identical KV shapes, same tokenizer and RoPE). Loss = receiver's next-token loss on the continuation.
+
+| receiver starts from | loss | top-1 agreement with re-prefill | share of the (no context -> re-prefill) gap closed |
+|---|---|---|---|
+| its own cache (re-prefill) | 2.145 | 100% | 100% |
+| **sender cache, ridge-translated (per-layer linear K/V maps, RoPE undone/redone)** | **2.429** | **74.5%** | **69%** |
+| no context | 3.062 | 62.3% | 0% |
+| sender cache as-is (naive reuse) | 4.255 | 39.4% | -130% (worse than no context) |
+
+- Day 1 (26 Dec): naive reuse is worse than no context, even with identical shapes (matches DroidSpeak's warning).
+- Day 2 (26 Dec): closed-form ridge maps (100 training chats, fit in 35 s on the Mac GPU) close 69% of the gap.
+  400 chats: 68.9% -> the linear map is saturated; better maps or partial recompute are needed.
+
+## Next
+1. Per-layer ablation: which layers' translated caches hurt most? (DroidSpeak found ~11% "critical" layers.)
+2. Recompute only the critical layers on the receiver, reuse translated caches elsewhere (quality vs prefill saved).
+3. Train the maps end-to-end on the receiver's loss (gradients through the frozen receiver), maybe low-rank non-linear.
+4. Time to first token: translated cache vs full re-prefill, at 256 / 1k / 4k tokens.
+5. Harder pair: Qwen3-0.6B -> Qwen3-4B (36 layers: needs a layer alignment).
+
+## Day 2b (26 Dec): which layers matter? (exp3_layers.py, ridge maps from 400 chats, 64 test chats)
+Translated cache in ONE layer, receiver's own cache elsewhere (loss change vs all-own 2.145):
+critical = layers 21 (+0.028), 19 (+0.022), 17 (+0.021), 20 (+0.021), 16 (+0.011); most others ~0 (+-0.005 = noise);
+layers 26/27 translated alone LOWER the loss (-0.043 / -0.036).
+Receiver's own cache only in the top-k critical layers, translated elsewhere:
+| k | own layers | loss |
+|---|---|---|
+| 0 | none (all translated) | 2.430 |
+| 1 | 21 | 2.363 |
+| 3 | 21,19,17 | 2.271 |
+| 4 | 21,19,17,20 | 2.236 |
+| 6 | 21,19,17,20,16,11 | **2.140** (below full re-prefill 2.145) |
+| 8 | + 18, 8 | **2.118** |
+Reading: 6 of 28 layers carry most of the gap; with them restored, the sender's translated cache ADDS information
+(like C2C's fused caches beating either model). Caveat: the receiver's own KV for layers 16-21 still needs its earlier
+layers, so this hybrid is an upper bound, not yet a speedup. Next: recompute critical layers from a translated hidden
+state (DroidSpeak's E-cache idea, plus a hidden-size map 1024 -> 2048).
+
+## Day 3 (26 Dec): speed (exp4_speed.py; Mac GPU, bf16, batch 1, median of 5)
+| context | receiver re-prefill | translate sender's cache | speed-up (cache already exists) | sender prefill + translate | speed-up |
+|---|---|---|---|---|---|
+| 256 | 0.118 s | 0.021 s | 5.6x | 0.080 s | 1.48x |
+| 1,024 | 0.457 s | 0.082 s | 5.6x | 0.307 s | 1.49x |
+| 4,096 | 2.032 s | 0.340 s | 6.0x | 1.434 s | 1.42x |
+In a mid-chat switch the sender's cache already exists, so the switch costs only the translation: ~6x faster than
+re-prefill at 4k tokens, at 69% of the quality gap closed (ridge maps). Translation is per-token linear, so the
+speed-up should hold at longer contexts while re-prefill attention grows quadratically. (Timing on random tokens.)
+Next: the 6-critical-layer hybrid as a real speedup (recompute only those layers from translated states).
+
+## Day 3b (26 Dec): library + server prototype
+- `kv_switch/` library: `Switcher` (chat on small, `switch()` to big by translating or re-reading), `fit_maps`, `translate_cache`.
+- examples/demo.py (real 2-turn chat, 308 tokens): translate switch 0.085 s vs re-read 0.388 s (4.6x). Big model kept
+  "5-day trip, with your sister" but repeated the small model's "Tokyo" (re-read version said Osaka) and one garbled word.
+- kv_switch/connector.py (LMCache-style cross-model KV connector) + examples/server_demo.py: 1.7B request of 1,042 tokens
+  reused 1,024 translated tokens from 0.6B: prefill 0.576 s -> 0.210 s (2.7x, includes the 18 new tokens).
+- app.py: Gradio web demo (switch by translate or by re-read, shows timing).

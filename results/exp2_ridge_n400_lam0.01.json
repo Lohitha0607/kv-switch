@@ -1,0 +1,26 @@
+{
+ "own": {
+  "loss": 2.1453,
+  "agree": 1.0
+ },
+ "none": {
+  "loss": 3.0621,
+  "agree": 0.6233
+ },
+ "naive": {
+  "loss": 4.2552,
+  "agree": 0.3943
+ },
+ "mapped": {
+  "loss": 2.4305,
+  "agree": 0.7483
+ },
+ "naive_gap_closed": -1.301,
+ "mapped_gap_closed": 0.689,
+ "ntrain": 400,
+ "ntest": 64,
+ "ctx": 256,
+ "cont": 64,
+ "lam": 0.01,
+ "seconds": 150
+}

@@ -1,0 +1,19 @@
+{
+ "own": {
+  "loss": 2.1453,
+  "agree": 1.0
+ },
+ "none": {
+  "loss": 3.0621,
+  "agree": 0.6233
+ },
+ "naive": {
+  "loss": 4.2552,
+  "agree": 0.3943
+ },
+ "naive_gap_closed": -1.301,
+ "n": 64,
+ "ctx": 256,
+ "cont": 64,
+ "seconds": 23
+}

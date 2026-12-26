@@ -1,0 +1,30 @@
+{
+ "device": "mps",
+ "reps": 5,
+ "rows": [
+  {
+   "ctx": 256,
+   "reprefill_s": 0.118,
+   "sender_prefill_s": 0.0585,
+   "translate_s": 0.0211,
+   "speedup_translate_only": 5.59,
+   "speedup_sender_plus_translate": 1.48
+  },
+  {
+   "ctx": 1024,
+   "reprefill_s": 0.4574,
+   "sender_prefill_s": 0.2249,
+   "translate_s": 0.0817,
+   "speedup_translate_only": 5.6,
+   "speedup_sender_plus_translate": 1.49
+  },
+  {
+   "ctx": 4096,
+   "reprefill_s": 2.0315,
+   "sender_prefill_s": 1.0934,
+   "translate_s": 0.3403,
+   "speedup_translate_only": 5.97,
+   "speedup_sender_plus_translate": 1.42
+  }
+ ]
+}
