@@ -83,3 +83,7 @@ Loading both models at once thrashed the 17 GB Mac (90 min, unfinished); loading
 - Lesson: average loss / gap closed overstates usefulness. Ridge maps minimise average error, so rare, specific
   tokens (names, numbers) are what gets lost. Next: train maps on a recall-style objective (loss on answers that
   depend on early facts), or keep the receiver's own cache for the few critical layers.
+- C2C-style terminal layer alignment (receiver layer j reads sender layers from j-8, aligned from the output side;
+  the first 9 receiver layers all read sender layers 0-1), 2 sender layers per map: gap closed 40.8% (top-1 agreement
+  70.9%) vs 57% for depth alignment. For a cache that must REPLACE the receiver's, depth alignment is clearly better;
+  C2C can use terminal alignment because it keeps the receiver's own cache for unmatched layers.

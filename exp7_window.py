@@ -46,7 +46,11 @@ print(f"phase A (small model) done in {time.time() - t0:.0f}s", flush=True)
 big = AutoModelForCausalLM.from_pretrained(BIG, dtype=torch.bfloat16).to(DEV).eval()
 Lr, Hr, Dr = _dims(big)
 Fs, Fr = Hs * Ds, Hr * Dr
-lmap = [min(int(j * (Ls - 1) / (Lr - 1)), Ls - WIN) for j in range(Lr)]   # WIN-layer variant: i .. i+WIN-1
+ALIGN = os.environ.get("ALIGN", "depth")   # depth: same relative depth; terminal: align from the last layer down (C2C)
+if ALIGN == "terminal":
+    lmap = [min(max(j - (Lr - Ls), 0), Ls - WIN) for j in range(Lr)]
+else:
+    lmap = [min(int(j * (Ls - 1) / (Lr - 1)), Ls - WIN) for j in range(Lr)]   # WIN-layer variant: i .. i+WIN-1
 F2 = WIN * Fs
 XtX = {i: torch.zeros(2, F2 + 1, F2 + 1, device=DEV) for i in set(lmap)}
 XtY = torch.zeros(Lr, 2, F2 + 1, Fr, device=DEV)
@@ -98,4 +102,4 @@ out = {"small": SMALL, "big": BIG, "nfit": NFIT, "ntest": NTEST, "loss_reread": 
        "loss_no_history": round(m["none"], 4), "gap_closed": round((m["none"] - m["translated"]) / (m["none"] - m["own"]), 3),
        "top1_agreement_with_reread": round(sum(agree) / len(agree), 4)}
 print(json.dumps(out, indent=1), flush=True)
-json.dump(out, open(f"results/eval_1.7b_4b_w{WIN}.json", "w"), indent=1)
+json.dump(out, open(f"results/eval_1.7b_4b_w{WIN}" + ("_terminal" if ALIGN == "terminal" else "") + ".json", "w"), indent=1)

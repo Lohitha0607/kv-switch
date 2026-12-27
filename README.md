@@ -127,8 +127,12 @@ prototype on Hugging Face transformers; inside vLLM it would implement the same 
 
 - DroidSpeak (arXiv 2411.02820): reuses KV caches across fine-tunes of the **same** architecture by recomputing ~11%
   of "critical" layers.
-- Cache-to-Cache / C2C (ICLR 2026): projects one model's cache into another's and fuses it with the receiver's own
-  cache, so the receiver still prefills; the goal is better collaboration than text.
+- Cache-to-Cache / C2C (Fu et al., ICLR 2026, arXiv 2510.03215): projects one model's cache into another's with a
+  trained neural fuser and adds it to the receiver's own cache, so the receiver still prefills; the goal is better
+  collaboration than text, not skipping the re-read. Its ablation (Table 8) matches the recall result above: replacing
+  the receiver's cache with the projected cache alone ("Project") scored 20.7% average accuracy on four-option
+  benchmarks, below chance, versus 44.9% when the receiver's own cache is kept. Replacing a cache loses most of the
+  specific information, whether the map is linear (here) or a trained network (C2C).
 - LMCache (vLLM) and prefix caching (llama.cpp, Ollama): reuse caches for the same model only.
 
 ## Reproduce
