@@ -34,6 +34,23 @@ FACTS = [
 ]
 
 
+# FORMAT=v2: a harder, differently worded held-out test. The fact sits inside a longer first message with no
+# "please remember", the filler comes from a different dataset (Dolly), and the question is phrased differently.
+FACTS_V2 = [
+    ("Quick background before my question: I drive a {} car, and I want advice on keeping it clean.",
+     "Remind me, what colour did I say my car was?", ["teal", "maroon", "mustard yellow", "lilac", "charcoal", "copper", "olive green", "ivory"]),
+    ("I'm staying in room {} at the hotel and the wifi keeps dropping. Any tips?",
+     "Sorry, what room number did I mention earlier?", ["1417", "309", "2208", "651", "1123", "874", "1536", "402"]),
+    ("My brother {} keeps borrowing my laptop and leaving it messy. How do I set up a guest account?",
+     "What was my brother's name again?", ["Thaddeus", "Emeka", "Lorcan", "Yusuf", "Matteo", "Arjun", "Kasimir", "Desmond"]),
+    ("I'm learning songs by {} on the guitar. What should I practise first?",
+     "Which band did I say I was learning songs by?", ["Khruangbin", "Fleetwood Mac", "Tame Impala", "Radiohead", "Mumford & Sons", "Bon Iver", "Coldplay", "Arctic Monkeys"]),
+    ("My exam is on the {} and I'm nervous. How should I plan my revision?",
+     "On which date did I say my exam is?", ["14th of March", "3rd of June", "22nd of April", "9th of May", "17th of February", "28th of July", "5th of August", "11th of October"]),
+]
+FORMAT = os.environ.get("FORMAT", "v1")
+
+
 def turn(role, text):
     return f"<|im_start|>{role}\n{text}<|im_end|>\n"
 
@@ -46,6 +63,23 @@ def build_items(tok):
             fill.append((m[0]["content"], m[1]["content"]))
         if len(fill) >= N * FILLER:
             break
+    if FORMAT == "v2":
+        fill = []
+        for r in load_dataset("databricks/databricks-dolly-15k", split="train", streaming=True):
+            if 20 < len(r["instruction"]) < 300 and 40 < len(r["response"]) < 600 and not r["context"]:
+                fill.append((r["instruction"], r["response"]))
+            if len(fill) >= N * FILLER:
+                break
+        items = []
+        for k in range(N):
+            stmt, q, vals = FACTS_V2[k % len(FACTS_V2)]
+            v = vals[(k // len(FACTS_V2)) % len(vals)]
+            hist = turn("user", stmt.format(v)) + turn("assistant", "Sure, happy to help with that. Here are a few ideas to start with.")
+            for u, a in fill[k * FILLER:(k + 1) * FILLER]:
+                hist += turn("user", u) + turn("assistant", a)
+            prompt = turn("user", q) + "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+            items.append({"answer": v, "hist": tok.encode(hist, add_special_tokens=False), "q": tok.encode(prompt, add_special_tokens=False)})
+        return items
     items = []
     for k in range(N):
         stmt, q, vals = FACTS[k % len(FACTS)]
@@ -139,5 +173,5 @@ print(json.dumps(summary, indent=1), flush=True)
 os.makedirs("results", exist_ok=True)
 json.dump({"small": SMALL, "big": BIG, "n": N, "filler_turns": FILLER, "recall": summary,
            "examples": [{"answer": it["answer"], **{k: v[i] for k, v in res.items()}} for i, it in enumerate(items[:10])]},
-          open("results/exp8_recall.json", "w"), indent=1, ensure_ascii=False)
+          open(f"results/exp8_recall{'_v2' if FORMAT == 'v2' else ''}.json", "w"), indent=1, ensure_ascii=False)
 print(f"done ({time.time() - t0:.0f}s)")

@@ -87,3 +87,13 @@ Loading both models at once thrashed the 17 GB Mac (90 min, unfinished); loading
   the first 9 receiver layers all read sender layers 0-1), 2 sender layers per map: gap closed 40.8% (top-1 agreement
   70.9%) vs 57% for depth alignment. For a cache that must REPLACE the receiver's, depth alignment is clearly better;
   C2C can use terminal alignment because it keeps the receiver's own cache for unmatched layers.
+
+## Day 4b (27 Dec): maps trained on the big model's loss (exp9_train.py)
+- 0.6B -> 1.7B, init from ridge w2 maps, 300 Adam steps (lr 1e-5), half UltraChat continuations, half fact-recall chats
+  with templates and values disjoint from the test. 40 min on the Mac.
+- Recall v1 (exp8 format): old maps 37.5% -> trained 100% (re-read 85%).
+- Recall v2 (FORMAT=v2: different wording, fact inside a longer first message, no "please remember", Dolly filler,
+  new fact types): re-read 92.5%, small model own cache 52.5%, old maps 47.5%, trained maps 92.5%.
+- Caveat: on UltraChat continuations the trained maps reach loss 1.64, LOWER than re-reading (2.15). Training on the
+  big model's loss lets the maps act like a learned prompt tuned to that data, so "gap closed" is no longer a fair
+  measure for trained maps; use task tests on other data (recall v2) instead.

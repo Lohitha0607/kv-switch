@@ -1,0 +1,15 @@
+{
+ "small": "Qwen/Qwen3-0.6B",
+ "big": "Qwen/Qwen3-1.7B",
+ "n": 64,
+ "ctx": 256,
+ "cont": 64,
+ "loss_reread": 2.1453,
+ "loss_translated": 1.6397,
+ "loss_no_history": 3.0621,
+ "gap_closed": 1.552,
+ "top1_agreement_with_reread": 0.782,
+ "reread_s": 0.176,
+ "translate_s": 0.0768,
+ "speedup": 2.29
+}
