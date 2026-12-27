@@ -17,6 +17,7 @@ from kv_switch.maps import _dims, _flat, _rope, _unflat, rotate_half
 SMALL, BIG = os.environ.get("SMALL", "Qwen/Qwen3-1.7B"), os.environ.get("BIG", "Qwen/Qwen3-4B")
 MAPS = os.environ.get("MAPS", "maps/qwen3-1.7b_to_4b.pt,maps/qwen3-1.7b_to_4b.w3.pt").split(",")
 N, FILLER, MAXNEW = int(os.environ.get("N", 40)), int(os.environ.get("FILLER", 2)), 16
+THINK = os.environ.get("THINK", "1") == "1"
 DEV = "mps" if torch.backends.mps.is_available() else "cpu"
 random.seed(0)
 
@@ -77,7 +78,7 @@ def build_items(tok):
             hist = turn("user", stmt.format(v)) + turn("assistant", "Sure, happy to help with that. Here are a few ideas to start with.")
             for u, a in fill[k * FILLER:(k + 1) * FILLER]:
                 hist += turn("user", u) + turn("assistant", a)
-            prompt = turn("user", q) + "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+            prompt = turn("user", q) + "<|im_start|>assistant\n" + ("<think>\n\n</think>\n\n" if THINK else "")
             items.append({"answer": v, "hist": tok.encode(hist, add_special_tokens=False), "q": tok.encode(prompt, add_special_tokens=False)})
         return items
     items = []
@@ -87,7 +88,7 @@ def build_items(tok):
         hist = turn("user", stmt.format(v) + " Please remember that.") + turn("assistant", "Got it, I'll remember that.")
         for u, a in fill[k * FILLER:(k + 1) * FILLER]:
             hist += turn("user", u) + turn("assistant", a)
-        prompt = turn("user", q) + "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+        prompt = turn("user", q) + "<|im_start|>assistant\n" + ("<think>\n\n</think>\n\n" if THINK else "")
         items.append({"answer": v, "hist": tok.encode(hist, add_special_tokens=False), "q": tok.encode(prompt, add_special_tokens=False)})
     return items
 

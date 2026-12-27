@@ -1,0 +1,15 @@
+{
+ "small": "HuggingFaceTB/SmolLM2-360M-Instruct",
+ "big": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "n": 64,
+ "ctx": 256,
+ "cont": 64,
+ "loss_reread": 1.2665,
+ "loss_translated": 4.6454,
+ "loss_no_history": 2.1832,
+ "gap_closed": -2.686,
+ "top1_agreement_with_reread": 0.4544,
+ "reread_s": 0.1022,
+ "translate_s": 0.032,
+ "speedup": 3.19
+}

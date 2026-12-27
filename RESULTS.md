@@ -98,3 +98,10 @@ Loading both models at once thrashed the 17 GB Mac (90 min, unfinished); loading
   big model's loss lets the maps act like a learned prompt tuned to that data, so "gap closed" is no longer a fair
   measure for trained maps; use task tests on other data (recall v2) instead.
 - Recall v2 on 100 chats: re-read 91%, small model own cache 55%, old maps 42%, trained maps 92%.
+
+## Day 4c (27 Dec): a second family, SmolLM2-360M-Instruct -> 1.7B-Instruct (Llama architecture, shared tokenizer)
+- The sender's cache is 6.4x smaller per layer (5 KV heads x 64 = 320) than the receiver's (32 x 64 = 2048); for the
+  Qwen3 pair both are 1024. Receiver is shallower (24 vs 32 layers).
+- Ridge maps: fail (loss 4.65 vs 2.18 with no history; recall v2 0%).
+- Maps trained on the big model's loss (300 steps, 3 min): recall v2 48.3% (re-read 86.7%, small own 85%).
+- Lesson: translation works best when the two caches are similar in size; a much smaller sender cache limits it.

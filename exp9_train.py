@@ -15,6 +15,7 @@ SMALL, BIG = os.environ.get("SMALL", "Qwen/Qwen3-0.6B"), os.environ.get("BIG", "
 INIT = os.environ.get("INIT", "maps/qwen3-0.6b_to_1.7b.w2.pt")
 OUT = os.environ.get("OUT", "maps/qwen3-0.6b_to_1.7b.w2.trained.pt")
 STEPS, LR, CTX, CONT = int(os.environ.get("STEPS", 300)), float(os.environ.get("LR", 1e-5)), 256, 64
+THINK = os.environ.get("THINK", "1") == "1"   # Qwen3 empty-thinking block; set THINK=0 for other models
 DEV = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
 random.seed(1); torch.manual_seed(1)
 
@@ -56,7 +57,7 @@ def recall_item():
     hist = turn("user", stmt.format(v) + " Please remember that.") + turn("assistant", "Got it, I'll remember that.")
     for u, a in random.sample(fill, random.randint(1, 3)):
         hist += turn("user", u) + turn("assistant", a)
-    prompt = turn("user", q) + "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    prompt = turn("user", q) + "<|im_start|>assistant\n" + ("<think>\n\n</think>\n\n" if THINK else "")
     h, p, a = (tok.encode(x, add_special_tokens=False) for x in (hist, prompt, v + "<|im_end|>"))
     return h, p + a, len(p)          # history, continuation, number of continuation tokens without loss
 

@@ -27,6 +27,9 @@ item in the queue, update State and Log below.
   window 61% gap (1.7B->4B); terminal alignment worse (41%). exp9 training started 14:56 (log results/exp9_train.log).
 
 ## Log
+- 27 Dec 19:35 SmolLM2 recall v2 (60 chats): re-read 86.7%, small own 85%, ridge maps 0%, trained maps (300 steps, 3 min) 48.3%. Training helps a lot but a 6.4x smaller sender cache limits it. Next idea: longer training / more steps for SmolLM2; README limit note.
+- 27 Dec 19:30 SmolLM2-360M -> 1.7B ridge: FAILS (gap -269%, loss 4.65 vs no-history 2.18). Cause: sender KV is 320 numbers/layer (5 heads x 64) vs receiver 2048 (32 heads x 64), 6.4x less; Qwen pair is 1024 -> 1024. Training maps on SmolLM2 (THINK=0), then recall v2 (N=60). Kaggle 4B still queued.
+- 27 Dec 19:00 Kaggle v2 still QUEUED. Started queue item 4: SmolLM2-360M-Instruct -> 1.7B-Instruct (Llama arch, shared tokenizer, not gated) ridge fit + eval (results/smol_*.log).
 - 27 Dec 18:35 Kaggle v1 ran then OOM in backward (T4 14.5 GB). v2 pushed: low-rank (rank 64) update U@V on top of frozen fp16 ridge maps, LR 1e-4, expandable_segments.
 - 27 Dec 16:50 README: recall chart (assets/recall.png) + short story at top, committed locally (not pushed). Trained maps file not yet on HF (needs OK).
 - 27 Dec 16:40 Recall v2 on 100 chats CONFIRMS: re-read 91%, small own 55%, old maps 42%, trained maps 92%. Kaggle 1.7B->4B still QUEUED. Next: README update (hook + chart) prepared locally.
