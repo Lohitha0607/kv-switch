@@ -97,3 +97,4 @@ Loading both models at once thrashed the 17 GB Mac (90 min, unfinished); loading
 - Caveat: on UltraChat continuations the trained maps reach loss 1.64, LOWER than re-reading (2.15). Training on the
   big model's loss lets the maps act like a learned prompt tuned to that data, so "gap closed" is no longer a fair
   measure for trained maps; use task tests on other data (recall v2) instead.
+- Recall v2 on 100 chats: re-read 91%, small model own cache 55%, old maps 42%, trained maps 92%.
