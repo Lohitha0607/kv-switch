@@ -105,3 +105,4 @@ Loading both models at once thrashed the 17 GB Mac (90 min, unfinished); loading
 - Ridge maps: fail (loss 4.65 vs 2.18 with no history; recall v2 0%).
 - Maps trained on the big model's loss (300 steps, 3 min): recall v2 48.3% (re-read 86.7%, small own 85%).
 - Lesson: translation works best when the two caches are similar in size; a much smaller sender cache limits it.
+- SmolLM2, 1000 training steps: recall v2 51.7% (300 steps: 48.3%). Training loss kept falling (1.87 -> 0.75) but recall barely moved: the smaller sender cache limits it.

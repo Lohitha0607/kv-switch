@@ -127,6 +127,8 @@ prototype on Hugging Face transformers; inside vLLM it would implement the same 
 
 - Two model pairs so far (Qwen3 0.6B -> 1.7B, 1.7B -> 4B). The models must share a tokenizer; layer counts, KV
   heads, head sizes and RoPE may differ (layers are aligned by relative depth). A deeper receiver recovers less (57%).
+- It works best when both models keep caches of similar size. On SmolLM2-360M -> 1.7B (the small model's cache is 6.4x
+  smaller per layer) plain maps fail and trained maps reach only 52% fact recall vs 87% for re-reading.
 - Exact facts (names, numbers) from earlier in the chat are recalled only 22-38% of the time after a switch (see the
   recall test above), even though the average loss closes 57-78% of the gap.
 - Translated quality closes 69% of the gap, not 100%. In the demo chat the big model kept most details but repeated

@@ -27,6 +27,8 @@ item in the queue, update State and Log below.
   window 61% gap (1.7B->4B); terminal alignment worse (41%). exp9 training started 14:56 (log results/exp9_train.log).
 
 ## Log
+- 27 Dec 20:16 SmolLM2 1000 steps: train loss 1.87 -> 0.75 but recall v2 only 48.3% -> 51.7% (re-read 86.7%). More steps barely help: the small sender cache is the limit. Stop SmolLM2 here.
+- 27 Dec 20:00 Kaggle still QUEUED (~4h). SmolLM2 1000-step training + recall v2 started.
 - 27 Dec 19:35 SmolLM2 recall v2 (60 chats): re-read 86.7%, small own 85%, ridge maps 0%, trained maps (300 steps, 3 min) 48.3%. Training helps a lot but a 6.4x smaller sender cache limits it. Next idea: longer training / more steps for SmolLM2; README limit note.
 - 27 Dec 19:30 SmolLM2-360M -> 1.7B ridge: FAILS (gap -269%, loss 4.65 vs no-history 2.18). Cause: sender KV is 320 numbers/layer (5 heads x 64) vs receiver 2048 (32 heads x 64), 6.4x less; Qwen pair is 1024 -> 1024. Training maps on SmolLM2 (THINK=0), then recall v2 (N=60). Kaggle 4B still queued.
 - 27 Dec 19:00 Kaggle v2 still QUEUED. Started queue item 4: SmolLM2-360M-Instruct -> 1.7B-Instruct (Llama arch, shared tokenizer, not gated) ridge fit + eval (results/smol_*.log).
