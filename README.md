@@ -19,6 +19,9 @@ the same maps on the big model's own loss fixed it: **92% recall on 100 held-out
 while still skipping the re-read. (Qwen3-0.6B -> 1.7B; the held-out test uses different wording, facts and filler
 data from training. Details in [RESULTS.md](RESULTS.md).)
 
+Trained maps: `qwen3-0.6b_to_1.7b.w2.trained.pt` in [loh0607/kv-switch-maps](https://huggingface.co/loh0607/kv-switch-maps)
+(training script: `exp9_train.py`; a free-Kaggle runner for Qwen3-1.7B -> 4B is in `kaggle/`).
+
 ## Results at a glance
 
 | pair | maps | share of the gap closed (no history -> re-read) |

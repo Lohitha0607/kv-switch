@@ -27,6 +27,8 @@ item in the queue, update State and Log below.
   window 61% gap (1.7B->4B); terminal alignment worse (41%). exp9 training started 14:56 (log results/exp9_train.log).
 
 ## Log
+- 27 Dec 18:35 Kaggle v1 ran then OOM in backward (T4 14.5 GB). v2 pushed: low-rank (rank 64) update U@V on top of frozen fp16 ridge maps, LR 1e-4, expandable_segments.
+- 27 Dec 16:50 README: recall chart (assets/recall.png) + short story at top, committed locally (not pushed). Trained maps file not yet on HF (needs OK).
 - 27 Dec 16:40 Recall v2 on 100 chats CONFIRMS: re-read 91%, small own 55%, old maps 42%, trained maps 92%. Kaggle 1.7B->4B still QUEUED. Next: README update (hook + chart) prepared locally.
 - 27 Dec 16:08 Kaggle kernel lohithabalam/kv-switch-train v1 pushed (private, T4, fp16): 1.7B->4B maps, 600 steps, init from HF w2 maps. Recall v2 with N=100 running on the Mac (results/exp8_recall_v2_n100.log).
 - 27 Dec 15:55 exp9 DONE (300 steps, 40 min). Recall v1 (same format as training, held-out values): 37.5% -> 100%.
