@@ -106,3 +106,7 @@ Loading both models at once thrashed the 17 GB Mac (90 min, unfinished); loading
 - Maps trained on the big model's loss (300 steps, 3 min): recall v2 48.3% (re-read 86.7%, small own 85%).
 - Lesson: translation works best when the two caches are similar in size; a much smaller sender cache limits it.
 - SmolLM2, 1000 training steps: recall v2 51.7% (300 steps: 48.3%). Training loss kept falling (1.87 -> 0.75) but recall barely moved: the smaller sender cache limits it.
+
+## Day 4d (27 Dec): Qwen3-1.7B -> 4B trained maps (free Kaggle T4, kaggle/run.py)
+- Low-rank (rank 64) update on the ridge w2 maps, 600 steps, lr 1e-4, fp16; 4 min of training once the GPU started.
+- Recall v2 (60 held-out chats): re-read 85%, small model own cache 91.7%, ridge maps 1.7%, trained maps 90%.

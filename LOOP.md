@@ -27,6 +27,9 @@ item in the queue, update State and Log below.
   window 61% gap (1.7B->4B); terminal alignment worse (41%). exp9 training started 14:56 (log results/exp9_train.log).
 
 ## Log
+- 27 Dec 21:45 Kaggle v2 DONE (600 steps, 0.41 s/step on T4, low-rank 64). Recall v2 (60 chats) 1.7B->4B: re-read 85%, small own 91.7%, ridge w2 maps 1.7%, TRAINED 90%. Trained maps work across depths (28->36 layers).
+- 27 Dec 20:58 Kaggle v2 (1.7B->4B low-rank trained maps) RUNNING.
+- 27 Dec 20:30 Post drafts written: ~/Desktop/notes/ai/x-posts/kv-switch-posts.md (Show HN, r/LocalLLaMA, LinkedIn). Kaggle still QUEUED. Local commits not pushed: SmolLM2 results + README limit.
 - 27 Dec 20:16 SmolLM2 1000 steps: train loss 1.87 -> 0.75 but recall v2 only 48.3% -> 51.7% (re-read 86.7%). More steps barely help: the small sender cache is the limit. Stop SmolLM2 here.
 - 27 Dec 20:00 Kaggle still QUEUED (~4h). SmolLM2 1000-step training + recall v2 started.
 - 27 Dec 19:35 SmolLM2 recall v2 (60 chats): re-read 86.7%, small own 85%, ridge maps 0%, trained maps (300 steps, 3 min) 48.3%. Training helps a lot but a 6.4x smaller sender cache limits it. Next idea: longer training / more steps for SmolLM2; README limit note.
