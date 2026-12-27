@@ -11,6 +11,14 @@ conversation) into the big model's format with small learned per-layer maps, and
 Today's tools reuse KV caches only for the *same* model (prefix caching in llama.cpp / Ollama, LMCache for vLLM).
 kv-switch reuses them **across models**.
 
+![Fact recall after a switch](assets/recall.png)
+
+**The short story.** Plain linear maps looked good on average loss (78.5% of the gap closed) but a task test showed
+the big model forgot exact facts from earlier in the chat (42% recall: "Pickle" the cat became "Whiskers"). Training
+the same maps on the big model's own loss fixed it: **92% recall on 100 held-out chats, the same as re-reading (91%)**,
+while still skipping the re-read. (Qwen3-0.6B -> 1.7B; the held-out test uses different wording, facts and filler
+data from training. Details in [RESULTS.md](RESULTS.md).)
+
 ## Results at a glance
 
 | pair | maps | share of the gap closed (no history -> re-read) |
