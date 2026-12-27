@@ -19,6 +19,21 @@ kv-switch reuses them **across models**.
 | Qwen3-0.6B -> 1.7B | **2 neighbouring sender layers** | **78.5%** |
 | Qwen3-1.7B -> 4B (28 -> 36 layers) | 1 sender layer per layer | 39% |
 | Qwen3-1.7B -> 4B | **2 neighbouring sender layers** | **57%** |
+| Qwen3-1.7B -> 4B | 3 neighbouring sender layers | 61% |
+
+**But exact facts are mostly lost.** A task-level test (`exp8_recall.py`): the user states a fact early ("My cat is
+called Pickle"), two unrelated chat turns follow, then the user asks about it. Share of 40 chats where the big model's
+answer contains the fact:
+
+| pair | big model re-reads | small model (own cache) | **translated cache** | no history |
+|---|---|---|---|---|
+| Qwen3-0.6B -> 1.7B | 85% | 100% | **32.5% (1 layer) / 37.5% (2 layers)** | 0% |
+| Qwen3-1.7B -> 4B | 100% | 85% | **22.5% (2 or 3 layers)** | 2.5% |
+
+The translated cache keeps the gist (topic, some salient words such as a city) but usually loses exact names and
+numbers: the big model falls back to a generic answer ("Whiskers", "12345") or says it does not know. The average
+next-token loss ("gap closed") hides this, because a few fact tokens barely move an average over all tokens.
+Translated caches are not yet safe for chats where exact details matter.
 
 Two layers per map is better but does twice the translation work (0.6B -> 1.7B at 256 tokens: 3.9x -> 2.4x faster
 than re-reading). Choose with `kv-switch fit --window 1|2` (default: 1 for equal depth, 2 for a deeper receiver).
@@ -101,6 +116,8 @@ prototype on Hugging Face transformers; inside vLLM it would implement the same 
 
 - Two model pairs so far (Qwen3 0.6B -> 1.7B, 1.7B -> 4B). The models must share a tokenizer; layer counts, KV
   heads, head sizes and RoPE may differ (layers are aligned by relative depth). A deeper receiver recovers less (57%).
+- Exact facts (names, numbers) from earlier in the chat are recalled only 22-38% of the time after a switch (see the
+  recall test above), even though the average loss closes 57-78% of the gap.
 - Translated quality closes 69% of the gap, not 100%. In the demo chat the big model kept most details but repeated
   one detail the small model had got wrong, and produced one garbled word.
 - It needs access to the caches, so it works for self-hosted open models, not closed APIs.

@@ -1,0 +1,95 @@
+{
+ "small": "Qwen/Qwen3-1.7B",
+ "big": "Qwen/Qwen3-4B",
+ "n": 40,
+ "filler_turns": 2,
+ "recall": {
+  "small_own": 0.85,
+  "big_reread": 1.0,
+  "big_none": 0.025,
+  "translated:qwen3-1.7b_to_4b.pt": 0.225,
+  "translated:qwen3-1.7b_to_4b.w3.pt": 0.225
+ },
+ "examples": [
+  {
+   "answer": "Pickle",
+   "small_own": "Your cat is called Pickle.",
+   "big_reread": "Pickle.",
+   "big_none": "Whiskers.",
+   "translated:qwen3-1.7b_to_4b.pt": "Whiskers.",
+   "translated:qwen3-1.7b_to_4b.w3.pt": "Whiskers."
+  },
+  {
+   "answer": "4817",
+   "small_own": "4817",
+   "big_reread": "4817",
+   "big_none": "12345",
+   "translated:qwen3-1.7b_to_4b.pt": "I cannot assist with that request. Please provide more context or clarify your question.",
+   "translated:qwen3-1.7b_to_4b.w3.pt": "I cannot provide the code for your locker. Please check with the appropriate authority or"
+  },
+  {
+   "answer": "Lisbon",
+   "small_own": "Lisbon.",
+   "big_reread": "Lisbon.",
+   "big_none": "I don't have enough information to know which city you're flying to. Please",
+   "translated:qwen3-1.7b_to_4b.pt": "Lisbon.",
+   "translated:qwen3-1.7b_to_4b.w3.pt": "Lisbon."
+  },
+  {
+   "answer": "Farida",
+   "small_own": "Farida.",
+   "big_reread": "Farida.",
+   "big_none": "I don't have access to your personal information or workplace details. You'll need",
+   "translated:qwen3-1.7b_to_4b.pt": "I don't have access to that information.",
+   "translated:qwen3-1.7b_to_4b.w3.pt": "Farah."
+  },
+  {
+   "answer": "7",
+   "small_own": "7",
+   "big_reread": "7",
+   "big_none": "3",
+   "translated:qwen3-1.7b_to_4b.pt": "3",
+   "translated:qwen3-1.7b_to_4b.w3.pt": "3"
+  },
+  {
+   "answer": "Juniper",
+   "small_own": "Juniper.",
+   "big_reread": "Juniper.",
+   "big_none": "Whiskers.",
+   "translated:qwen3-1.7b_to_4b.pt": "Whiskers.",
+   "translated:qwen3-1.7b_to_4b.w3.pt": "Whiskers."
+  },
+  {
+   "answer": "2953",
+   "small_own": "2953",
+   "big_reread": "2953",
+   "big_none": "12345",
+   "translated:qwen3-1.7b_to_4b.pt": "I cannot assist with that request. Please provide more context or clarify your question.",
+   "translated:qwen3-1.7b_to_4b.w3.pt": "I cannot provide information about lockers or personal codes. Please contact the appropriate authority"
+  },
+  {
+   "answer": "Nairobi",
+   "small_own": "Nairobi",
+   "big_reread": "Nairobi.",
+   "big_none": "I don't have enough information to know which city you're flying to. Please",
+   "translated:qwen3-1.7b_to_4b.pt": "Nairobi.",
+   "translated:qwen3-1.7b_to_4b.w3.pt": "I don't have access to your personal travel plans. Please check your calendar or"
+  },
+  {
+   "answer": "Osvaldo",
+   "small_own": "Osvaldo.",
+   "big_reread": "Osvaldo",
+   "big_none": "I don't have access to your personal information or workplace details. You'll need",
+   "translated:qwen3-1.7b_to_4b.pt": "I don't have access to that information.",
+   "translated:qwen3-1.7b_to_4b.w3.pt": "I don't have access to that information."
+  },
+  {
+   "answer": "3",
+   "small_own": "7",
+   "big_reread": "3",
+   "big_none": "3",
+   "translated:qwen3-1.7b_to_4b.pt": "3",
+   "translated:qwen3-1.7b_to_4b.w3.pt": "3"
+  }
+ ]
+}

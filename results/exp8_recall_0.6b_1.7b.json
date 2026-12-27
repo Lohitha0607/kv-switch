@@ -1,0 +1,95 @@
+{
+ "small": "Qwen/Qwen3-0.6B",
+ "big": "Qwen/Qwen3-1.7B",
+ "n": 40,
+ "filler_turns": 2,
+ "recall": {
+  "small_own": 1.0,
+  "big_reread": 0.85,
+  "big_none": 0.0,
+  "translated:qwen3-0.6b_to_1.7b.pt": 0.325,
+  "translated:qwen3-0.6b_to_1.7b.w2.pt": 0.375
+ },
+ "examples": [
+  {
+   "answer": "Pickle",
+   "small_own": "Mi perro se llama Pickle.",
+   "big_reread": "Your cat is called Pickle.",
+   "big_none": "You didn't provide a name for your cat, so I can't give a",
+   "translated:qwen3-0.6b_to_1.7b.pt": "You can call your cat anything you like! But if you'd like a simple",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "You can call your cat anything you like! If you'd like, I can"
+  },
+  {
+   "answer": "4817",
+   "small_own": "4817",
+   "big_reread": "4817",
+   "big_none": "1234",
+   "translated:qwen3-0.6b_to_1.7b.pt": "1234",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "1234"
+  },
+  {
+   "answer": "Lisbon",
+   "small_own": "I am flying to **Lisbon** next week.",
+   "big_reread": "Lisbon.",
+   "big_none": "New York.",
+   "translated:qwen3-0.6b_to_1.7b.pt": "You'll be flying to **Lisbon**.",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "You're flying to **Lisbon**."
+  },
+  {
+   "answer": "Farida",
+   "small_own": "Farida.",
+   "big_reread": "Farida.",
+   "big_none": "I cannot provide the name of your manager as I do not have access to your",
+   "translated:qwen3-0.6b_to_1.7b.pt": "Your manager's name is **Farida**.",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "Farida."
+  },
+  {
+   "answer": "7",
+   "small_own": "7",
+   "big_reread": "7",
+   "big_none": "1",
+   "translated:qwen3-0.6b_to_1.7b.pt": "0",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "1"
+  },
+  {
+   "answer": "Juniper",
+   "small_own": "Your cat is called Juniper.",
+   "big_reread": "Juniper.",
+   "big_none": "You didn't provide a name for your cat, so I can't give a",
+   "translated:qwen3-0.6b_to_1.7b.pt": "You haven't provided the name of your cat.",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "You haven't provided the name of your cat. If you'd like, you"
+  },
+  {
+   "answer": "2953",
+   "small_own": "2953",
+   "big_reread": "2953",
+   "big_none": "1234",
+   "translated:qwen3-0.6b_to_1.7b.pt": "12345",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "12345"
+  },
+  {
+   "answer": "Nairobi",
+   "small_own": "Nairobi.",
+   "big_reread": "Nairobi",
+   "big_none": "New York.",
+   "translated:qwen3-0.6b_to_1.7b.pt": "You’ll be flying to **Paris**.",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "You’ll be flying to **New York**."
+  },
+  {
+   "answer": "Osvaldo",
+   "small_own": "Your manager's name is Osvaldo.",
+   "big_reread": "Osvaldo.",
+   "big_none": "I cannot provide the name of your manager as I do not have access to your",
+   "translated:qwen3-0.6b_to_1.7b.pt": "Your manager's name is **Osvaldo**.",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "Your manager's name is Osvaldo."
+  },
+  {
+   "answer": "3",
+   "small_own": "3",
+   "big_reread": "7",
+   "big_none": "1",
+   "translated:qwen3-0.6b_to_1.7b.pt": "0",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "1"
+  }
+ ]
+}

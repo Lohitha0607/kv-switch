@@ -69,3 +69,17 @@ Same-shape pair 0.6B -> 1.7B for comparison: 69% (re-verified with the generaliz
 Loading both models at once thrashed the 17 GB Mac (90 min, unfinished); loading them one at a time finished in ~3 min.
 - Library `window=2` (2 sender layers per receiver layer) on the same-depth pair 0.6B -> 1.7B: gap closed 69% -> 78.5%,
   top-1 agreement 74% -> 78.6%; switch at 256 tokens 3.9x -> 2.35x faster than re-read (more translation work).
+
+## Day 4 (27 Dec): wider windows and a task-level recall test
+
+- exp7_window.py: Qwen3-1.7B -> 4B with 3 sender layers per map: gap closed 61.2% (top-1 agreement 77.4%), up from
+  57% with 2. 4 layers ran out of memory on the 17 GB Mac (ridge sums 4097x4097 per group) and was stopped.
+- exp8_recall.py: plant a fact in turn 1, 2 unrelated UltraChat turns, then ask for it; 40 chats, 5 fact types,
+  greedy answers, hit = the fact appears in the answer.
+  - 0.6B -> 1.7B: re-read 85%, small own 100%, translated 32.5% (w1) / 37.5% (w2), no history 0%.
+  - 1.7B -> 4B: re-read 100%, small own 85%, translated 22.5% (w2 and w3), no history 2.5%.
+  - Failure mode: generic prior answers ("Whiskers", "12345", "3") or "I don't have that information"; cities
+    (salient, common words) survive best.
+- Lesson: average loss / gap closed overstates usefulness. Ridge maps minimise average error, so rare, specific
+  tokens (names, numbers) are what gets lost. Next: train maps on a recall-style objective (loss on answers that
+  depend on early facts), or keep the receiver's own cache for the few critical layers.
