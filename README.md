@@ -134,6 +134,9 @@ prototype on Hugging Face transformers; inside vLLM it would implement the same 
 - When the small model's cache is narrower than the big one's (Qwen2.5: 2x, SmolLM2: 6.4x per layer), plain maps fail
   (0% recall) and the trained maps need more training: 3000 steps at LR 3e-5 (15-40 min on a MacBook) reach 66.7% on
   Qwen2.5 (re-read 70%) and 80% on SmolLM2 (re-read 86.7%); 300 steps reach only 17% and 48%.
+- Longer chats (12 unrelated turns, ~0.8-1.4k tokens) need training on longer chats too (`FILLMAX=12`, 1000 more
+  steps). Then recall is 68.3% on Qwen2.5 (re-read 73.3%) and 80% on SmolLM2 (re-read 51.7%); Qwen3 0.6B -> 1.7B keeps
+  96.7% without it (re-read 71.7%). Not yet tested beyond ~1.5k tokens or on 1.7B -> 4B.
 - Exact facts (names, numbers) from earlier in the chat are recalled only 22-38% of the time after a switch (see the
   recall test above), even though the average loss closes 57-78% of the gap.
 - Translated quality closes 69% of the gap, not 100%. In the demo chat the big model kept most details but repeated

@@ -165,3 +165,12 @@ So the long-chat drop was a training-data gap, not a hard limit: the translated 
 small model itself (68.3% vs 35%) and is close to re-reading, with no loss on short chats. The earlier guess ("when the
 sender forgets, the translated cache forgets too") was wrong. Files: maps/qwen2.5-0.5b_to_1.5b.long.pt,
 results/recall_v2_q25_long_filler{12,2}.json.
+
+Same fix on SmolLM2 (warm start from 3000-step maps, FILLMAX=12, 1000 steps, 21 min):
+
+| SmolLM2-360M -> 1.7B | small own | big re-reads | trained 3000 steps (short chats) | + 1000 steps on long chats |
+|---|---|---|---|---|
+| 12 turns (806-1457 tokens) | 71.7% | 51.7% | 63.3% | **80%** |
+| 2 turns (121-365 tokens) | 85% | 86.7% | 80% | **85%** |
+
+Both narrower-cache pairs now hold on long chats, with short chats unchanged or better.
