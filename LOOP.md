@@ -57,3 +57,10 @@ item in the queue, update State and Log below.
 - 28 Dec 20:53 SmolLM2 3k training at step 1700/3000 (0.8 s/step, loss ~0.8). Recall follows.
 - 28 Dec 21:19 SmolLM2 3000 steps (LR 3e-5, 39 min): recall v2 80% (re-read 86.7%, small own 85%; 300 steps 48.3%, 1000 steps 51.7% at LR 1e-5). So even the 6.4x narrower sender cache works with longer training + higher LR. All 3 pairs now close to re-read. Next: update README/RESULTS (the 'needs equal KV width' limit is wrong), chart.
 - 28 Dec 21:58 Chart redrawn with all 4 pairs (assets/make_recall_chart.py), committed locally. Queue: nothing running; waiting on user 'push'.
+- 28 Dec 22:54 Check: nothing running, no new results. Queue empty; waiting on user 'push' (bb05265, 6af7a06).
+- 28 Dec 23:55 Check: nothing running, no new results. Queue empty; waiting on user 'push' (bb05265, 6af7a06).
+- 29 Dec 00:53 Check: nothing running, no new results. Queue empty; waiting on user 'push' (bb05265, 6af7a06).
+- 29 Dec 01:54 Check: nothing running, no new results. Queue empty; waiting on user 'push' (bb05265, 6af7a06).
+- 29 Dec 03:53 New test (queue done): longer chats. Qwen3 0.6B->1.7B recall v2, N=60, FILLER=6 (maps trained with 2 filler turns). Chain results/long_chain.sh -> results/recall_v2_0.6b_1.7b_filler6.json.
+- 29 Dec 03:57 FILLER=6 (history 375-741 tokens, N=60): trained maps 93.3% vs re-read 73.3% (small own 60%, ridge 38.3%, none 0%). Trained maps hold on longer chats than they were trained on, and beat re-reading here (caveat: maps were trained on recall-style chats, so they may favour stated facts). Started FILLER=12 (results/long_chain12.sh).
+- 29 Dec 04:03 FILLER=12 (795-1358 tokens): trained 96.7% vs re-read 71.7% (small own 61.7%, ridge 36.7%). Answers checked by hand: clean, single fact. RESULTS.md Day 6 written, committed locally. Next idea: same longer-chat test on 1.7B->4B and Qwen2.5/SmolLM2, or a non-recall task (summary / follow-up quality) to test the 'favours facts' caveat.

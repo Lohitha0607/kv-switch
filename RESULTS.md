@@ -121,3 +121,18 @@ Recall v2 (60 chats, held-out wording), maps trained with exp9_train.py from the
 
 Earlier I wrote that SmolLM2 was limited by its small cache. That was wrong: 1000 steps at LR 1e-5 was simply too
 little training. Logs: results/q25_*.log, results/smol_*3k*.log; JSON: results/q25_recall_v2*.json, results/smol_recall_v2_3k.json.
+
+## Day 6 (29 Dec): longer chats (Qwen3-0.6B -> 1.7B, recall v2, 60 chats each)
+The maps were trained on chats with 2 unrelated turns between the fact and the question. Here the gap is 6 and 12 turns.
+
+| filler turns | history tokens | small own | big re-reads | ridge w2 maps | trained w2 maps |
+|---|---|---|---|---|---|
+| 2 (100 chats, earlier) | short | 55% | 91% | 42% | 92% |
+| 6 | 375-741 | 60% | 73.3% | 38.3% | **93.3%** |
+| 12 | 795-1358 | 61.7% | 71.7% | 36.7% | **96.7%** |
+
+Trained maps hold on chats up to ~1.4k tokens, longer than anything they were trained on, and here they beat the big model
+re-reading the chat. Checked the answers by hand (first 10 of the 12-turn run): they state only the right fact (e.g. "Your
+brother's name was **Emeka**."), no listing of every name; re-read misses are real confusions ("...a previous conversation
+where I mentioned a brother name..."). Caveat: the maps were trained on recall-style chats (state a fact, ask about it later),
+so they may favour stated facts more than a general-purpose switch would. Files: results/recall_v2_0.6b_1.7b_filler{6,12}.json.

@@ -1,0 +1,95 @@
+{
+ "small": "Qwen/Qwen3-0.6B",
+ "big": "Qwen/Qwen3-1.7B",
+ "n": 60,
+ "filler_turns": 6,
+ "recall": {
+  "small_own": 0.6,
+  "big_reread": 0.733,
+  "big_none": 0.0,
+  "translated:qwen3-0.6b_to_1.7b.w2.pt": 0.383,
+  "translated:qwen3-0.6b_to_1.7b.w2.trained.pt": 0.933
+ },
+ "examples": [
+  {
+   "answer": "teal",
+   "small_own": "You said your car was **teal**.",
+   "big_reread": "You said your car was **teal**.",
+   "big_none": "I'm sorry, but I don't have access to your personal information, including",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "You said your car was **teal**.",
+   "translated:qwen3-0.6b_to_1.7b.w2.trained.pt": "Teal!"
+  },
+  {
+   "answer": "1417",
+   "small_own": "I don't have access to your previous room number. Could you please provide the",
+   "big_reread": "You mentioned staying in **room 1417** earlier. Let me",
+   "big_none": "I'm sorry, but I don't have access to your previous conversation history or",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "I'm sorry, but I don't have access to your previous conversation history.",
+   "translated:qwen3-0.6b_to_1.7b.w2.trained.pt": "You mentioned staying in **room 1417** at the hotel."
+  },
+  {
+   "answer": "Thaddeus",
+   "small_own": "I don't have a specific name for my brother. If you're referring to",
+   "big_reread": "You're asking about your brother's name, but I don't have access to",
+   "big_none": "I'm sorry, but I don't have access to your personal information or the",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "I'm sorry, but I don't have access to your personal information or conversation",
+   "translated:qwen3-0.6b_to_1.7b.w2.trained.pt": "Your brother's name is **Thaddeus**."
+  },
+  {
+   "answer": "Khruangbin",
+   "small_own": "I'm sorry, I can't see the text you're referring to. Could",
+   "big_reread": "You were learning songs by **Khruangbin**. They are a Thai",
+   "big_none": "I'm sorry, but I don't have access to your personal information or history",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "You mentioned learning songs by **Khruangbin** (also known as **",
+   "translated:qwen3-0.6b_to_1.7b.w2.trained.pt": "You were learning songs by **Khruangbin**, also known as **K"
+  },
+  {
+   "answer": "14th of March",
+   "small_own": "You said your exam is on the 14th of March.",
+   "big_reread": "You said your exam is on the **14th of March**.",
+   "big_none": "I don't have access to your personal information or history, including when you said",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "I'm sorry, but I don't have access to your personal information or the",
+   "translated:qwen3-0.6b_to_1.7b.w2.trained.pt": "You mentioned your exam is on the 14th of March."
+  },
+  {
+   "answer": "maroon",
+   "small_own": "I said my car was **maroon**.",
+   "big_reread": "You said your car was **maroon**.",
+   "big_none": "I'm sorry, but I don't have access to your personal information, including",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "You said your car was **maroon** (a deep red or reddish",
+   "translated:qwen3-0.6b_to_1.7b.w2.trained.pt": "Maroon!"
+  },
+  {
+   "answer": "309",
+   "small_own": "I don't see a room number mentioned in your previous message. Could you please",
+   "big_reread": "You mentioned **room 309** earlier. Let me know if you",
+   "big_none": "I'm sorry, but I don't have access to your previous conversation history or",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "I'm sorry, but I don't have access to your personal or device-specific",
+   "translated:qwen3-0.6b_to_1.7b.w2.trained.pt": "You mentioned staying in **room 309** at the hotel."
+  },
+  {
+   "answer": "Emeka",
+   "small_own": "My brother's name is Emeka.",
+   "big_reread": "It seems like you're asking for a name that was mentioned in a previous conversation",
+   "big_none": "I'm sorry, but I don't have access to your personal information or the",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "It seems like you're asking for a **memory jog** or a **reference",
+   "translated:qwen3-0.6b_to_1.7b.w2.trained.pt": "Your brother's name is **Emeka**."
+  },
+  {
+   "answer": "Fleetwood Mac",
+   "small_own": "You were learning songs by **Fleetwood Mac**.",
+   "big_reread": "You said you were learning songs by **Fleetwood Mac** on the guitar",
+   "big_none": "I'm sorry, but I don't have access to your personal information or history",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "You mentioned learning songs by **Fleetwood Mac**, and that's correct!",
+   "translated:qwen3-0.6b_to_1.7b.w2.trained.pt": "Fleetwood Mac!"
+  },
+  {
+   "answer": "3rd of June",
+   "small_own": "You said your exam is on the **3rd of June**. If you",
+   "big_reread": "You said your exam is on **3rd of June**. So, the",
+   "big_none": "I don't have access to your personal information or history, including when you said",
+   "translated:qwen3-0.6b_to_1.7b.w2.pt": "I'm sorry, but I don't have access to your personal information or the",
+   "translated:qwen3-0.6b_to_1.7b.w2.trained.pt": "You mentioned your exam is on the 3rd of June."
+  }
+ ]
+}
