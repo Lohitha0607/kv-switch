@@ -174,3 +174,7 @@ Same fix on SmolLM2 (warm start from 3000-step maps, FILLMAX=12, 1000 steps, 21 
 | 2 turns (121-365 tokens) | 85% | 86.7% | 80% | **85%** |
 
 Both narrower-cache pairs now hold on long chats, with short chats unchanged or better.
+
+Even longer (Qwen3-0.6B -> 1.7B, 24 unrelated turns, 1432-2342 tokens, maps trained on 1-3 turns): trained maps 78.3%,
+big re-reads 65%, small own 66.7%, ridge 36.7%. Recall drops (96.7% at 12 turns) but stays above re-reading.
+File: results/recall_v2_0.6b_1.7b_filler24.json.

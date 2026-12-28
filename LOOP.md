@@ -73,3 +73,5 @@ item in the queue, update State and Log below.
 - 29 Dec 04:43 Started SmolLM2 long training (results/smol_long_train.sh, warm start trained3k, FILLMAX=12, 1000 steps).
 - 29 Dec 04:45 SmolLM2 long training at step 100/1000 (0.77 s/step, ~12 min left), swap 6.3 GB ok.
 - 29 Dec 05:11 SmolLM2 long training (21 min): 12 turns 63.3% -> 80% (re-read 51.7%, small own 71.7%), 2 turns 80% -> 85% (re-read 86.7%). README limits + RESULTS updated, committed. Queue next: 1.7B->4B long-chat test needs Kaggle T4 (Mac ran out of memory) = needs user OK to upload a Kaggle notebook; longer chats (2-4k tokens).
+- 29 Dec 05:11 Started Qwen3 0.6B->1.7B FILLER=24 recall (results/long_chain24.sh).
+- 29 Dec 05:20 Qwen3 FILLER=24 (1432-2342 tokens): trained 78.3% (was 96.7% at 12), re-read 65%, small own 66.7%. Next: Qwen3 long training FILLMAX=24 (results/q3_long_train.sh).
