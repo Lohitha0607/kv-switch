@@ -1,0 +1,84 @@
+{
+ "small": "HuggingFaceTB/SmolLM2-360M-Instruct",
+ "big": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "n": 60,
+ "filler_turns": 2,
+ "recall": {
+  "small_own": 0.85,
+  "big_reread": 0.867,
+  "big_none": 0.0,
+  "translated:smollm2-360m_to_1.7b.trained3k.pt": 0.8
+ },
+ "examples": [
+  {
+   "answer": "teal",
+   "small_own": "I'm sorry, I'm not sure what you're referring to. Can you",
+   "big_reread": "Your car is teal.",
+   "big_none": "You said your car was blue.",
+   "translated:smollm2-360m_to_1.7b.trained3k.pt": "You said your car was teal."
+  },
+  {
+   "answer": "1417",
+   "small_own": "You mentioned room 1417.",
+   "big_reread": "You mentioned you're staying in room 1417 at the hotel.",
+   "big_none": "You mentioned the room number earlier, but you didn't mention it again.",
+   "translated:smollm2-360m_to_1.7b.trained3k.pt": "You mentioned room 1417."
+  },
+  {
+   "answer": "Thaddeus",
+   "small_own": "Thaddeus",
+   "big_reread": "Your brother's name is Thaddeus.",
+   "big_none": "Your brother's name was John.",
+   "translated:smollm2-360m_to_1.7b.trained3k.pt": "Thaddeus"
+  },
+  {
+   "answer": "Khruangbin",
+   "small_own": "You were saying you were learning songs by Khruangbin on the guitar.",
+   "big_reread": "You said you were learning songs by Khruangbin.",
+   "big_none": "You said you were learning songs by \"The Beatles.\"",
+   "translated:smollm2-360m_to_1.7b.trained3k.pt": "You said you were learning songs by Khrumbin."
+  },
+  {
+   "answer": "14th of March",
+   "small_own": "I'm sorry, I don't have access to your personal data. I'm",
+   "big_reread": "You said your exam is on the 14th of March.",
+   "big_none": "I'm sorry for any confusion, but as a text-based AI, I",
+   "translated:smollm2-360m_to_1.7b.trained3k.pt": "You said your exam is on the 14th of March."
+  },
+  {
+   "answer": "maroon",
+   "small_own": "You said your car was maroon.",
+   "big_reread": "You said your car was maroon.",
+   "big_none": "You said your car was blue.",
+   "translated:smollm2-360m_to_1.7b.trained3k.pt": "I said your car was maroon."
+  },
+  {
+   "answer": "309",
+   "small_own": "You mentioned room 309.",
+   "big_reread": "You mentioned you're staying in room 309 at the hotel.",
+   "big_none": "You mentioned the room number earlier, but you didn't mention it again.",
+   "translated:smollm2-360m_to_1.7b.trained3k.pt": "You mentioned room 397."
+  },
+  {
+   "answer": "Emeka",
+   "small_own": "Your brother's name is Emeka",
+   "big_reread": "I'm sorry, I don't have access to personal data about individuals unless it",
+   "big_none": "Your brother's name was John.",
+   "translated:smollm2-360m_to_1.7b.trained3k.pt": "Emekli"
+  },
+  {
+   "answer": "Fleetwood Mac",
+   "small_own": "Fleetwood Mac",
+   "big_reread": "You said you were learning songs by Fleetwood Mac.",
+   "big_none": "You said you were learning songs by \"The Beatles.\"",
+   "translated:smollm2-360m_to_1.7b.trained3k.pt": "You said you were learning songs by Fleetwood Mac"
+  },
+  {
+   "answer": "3rd of June",
+   "small_own": "You said your exam is on the 3rd of June.",
+   "big_reread": "You didn't provide a date.",
+   "big_none": "I'm sorry for any confusion, but as a text-based AI, I",
+   "translated:smollm2-360m_to_1.7b.trained3k.pt": "The exam is on the 3rd of June."
+  }
+ ]
+}

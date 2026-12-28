@@ -27,6 +27,7 @@ item in the queue, update State and Log below.
   window 61% gap (1.7B->4B); terminal alignment worse (41%). exp9 training started 14:56 (log results/exp9_train.log).
 
 ## Log
+- 27 Dec 21:55 Chart updated with both Qwen pairs (committed locally). Waiting on user: push + upload 4B trained maps.
 - 27 Dec 21:45 Kaggle v2 DONE (600 steps, 0.41 s/step on T4, low-rank 64). Recall v2 (60 chats) 1.7B->4B: re-read 85%, small own 91.7%, ridge w2 maps 1.7%, TRAINED 90%. Trained maps work across depths (28->36 layers).
 - 27 Dec 20:58 Kaggle v2 (1.7B->4B low-rank trained maps) RUNNING.
 - 27 Dec 20:30 Post drafts written: ~/Desktop/notes/ai/x-posts/kv-switch-posts.md (Show HN, r/LocalLLaMA, LinkedIn). Kaggle still QUEUED. Local commits not pushed: SmolLM2 results + README limit.
@@ -46,3 +47,12 @@ item in the queue, update State and Log below.
   TRAINED MAPS 92.5% (= re-read). Next: confirm on more items / a third format, then 1.7B->4B on Kaggle, then README.
 - 27 Dec 15:28 exp9 at step 225/300; slowed from 1.3 to 8 s/step (memory pressure). Training loss 2.0 -> ~0.9. Chained: exp8 recall with trained maps runs when exp9 ends (task byr8nocb5).
 - 27 Dec 15:00 loop created.
+- 28 Dec 03:53 Idle. Post drafts updated with the 4B line (90% vs 85%). Still waiting on user: push + upload 4B trained maps.
+- 28 Dec 10:05 PUSHED (user OK): 4 commits to GitHub; uploaded maps/qwen3-1.7b_to_4b.w2.trained.pt to loh0607/kv-switch-maps.
+- 28 Dec 18:56 Queue item 4 (another pair): Qwen2.5-0.5B -> 1.5B-Instruct (not gated; KV width 128 -> 256, 2x, between Qwen3 1x and SmolLM2 6.4x). Chain results/q25_chain.sh: ridge fit -> 300-step training (THINK=0) -> recall v2 N=60 (results/q25_*.log, q25_recall_v2.json).
+- 28 Dec 19:26 Qwen2.5 ridge fit done (43 s, 28 receiver layers <- 24 sender). Training (300 steps) running.
+- 28 Dec 19:48 Qwen2.5-0.5B -> 1.5B RESULT (recall v2, 60 chats): re-read 70%, small own 66.7%, ridge maps 0%, trained maps (300 steps) 16.7%. Fails like SmolLM2. Pattern: equal KV width (Qwen3, 1024 -> 1024) works; 2x (Qwen2.5, 128 -> 256) and 6.4x (SmolLM2) fail. Trying 1000 steps at LR 3e-5 (results/q25_*1k*).
+- 28 Dec 20:06 Qwen2.5 1000 steps (LR 3e-5, 4 min): train loss 1.0, recall v2 45% (300 steps 16.7%, re-read 70%, small own 66.7%). More training helps a lot here but still well below re-read. Next idea: 3000 steps / low-rank update like the 4B run.
+- 28 Dec 20:28 Qwen2.5 3000 steps (LR 3e-5, 15 min): recall v2 66.7% = re-read 70% / small own 66.7% (300 steps 16.7%, 1000 steps 45%). So a 2x wider receiver cache is NOT a hard limit: it just needs ~10x more training. Started SmolLM2 3000 steps LR 3e-5 (results/smol_*3k*) to test the 6.4x case.
+- 28 Dec 20:53 SmolLM2 3k training at step 1700/3000 (0.8 s/step, loss ~0.8). Recall follows.
+- 28 Dec 21:19 SmolLM2 3000 steps (LR 3e-5, 39 min): recall v2 80% (re-read 86.7%, small own 85%; 300 steps 48.3%, 1000 steps 51.7% at LR 1e-5). So even the 6.4x narrower sender cache works with longer training + higher LR. All 3 pairs now close to re-read. Next: update README/RESULTS (the 'needs equal KV width' limit is wrong), chart.

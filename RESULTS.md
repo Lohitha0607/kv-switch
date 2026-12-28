@@ -110,3 +110,14 @@ Loading both models at once thrashed the 17 GB Mac (90 min, unfinished); loading
 ## Day 4d (27 Dec): Qwen3-1.7B -> 4B trained maps (free Kaggle T4, kaggle/run.py)
 - Low-rank (rank 64) update on the ridge w2 maps, 600 steps, lr 1e-4, fp16; 4 min of training once the GPU started.
 - Recall v2 (60 held-out chats): re-read 85%, small model own cache 91.7%, ridge maps 1.7%, trained maps 90%.
+
+## Day 5 (28 Dec): narrower sender caches just need longer training
+Recall v2 (60 chats, held-out wording), maps trained with exp9_train.py from the ridge init, THINK=0.
+
+| Pair | sender / receiver KV width per layer | ridge maps | 300 steps | 1000 steps | 3000 steps (LR 3e-5) | re-read | small own |
+|---|---|---|---|---|---|---|---|
+| Qwen2.5-0.5B -> 1.5B | 128 / 256 (2x) | 0% | 16.7% | 45% | **66.7%** | 70% | 66.7% |
+| SmolLM2-360M -> 1.7B | 320 / 2048 (6.4x) | 0% | 48.3% | 51.7% (LR 1e-5) | **80%** | 86.7% | 85% |
+
+Earlier I wrote that SmolLM2 was limited by its small cache. That was wrong: 1000 steps at LR 1e-5 was simply too
+little training. Logs: results/q25_*.log, results/smol_*3k*.log; JSON: results/q25_recall_v2*.json, results/smol_recall_v2_3k.json.
