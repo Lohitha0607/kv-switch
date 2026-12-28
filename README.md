@@ -22,7 +22,7 @@ data from training. Details in [RESULTS.md](RESULTS.md).)
 The same holds for a deeper receiver: **Qwen3-1.7B -> 4B (28 -> 36 layers), trained maps 90% recall vs 85% for
 re-reading** (plain maps: 2%). Trained on a free Kaggle T4 in a few minutes.
 
-Trained maps: `qwen3-0.6b_to_1.7b.w2.trained.pt` in [loh0607/kv-switch-maps](https://huggingface.co/loh0607/kv-switch-maps)
+Trained maps: `qwen3-0.6b_to_1.7b.w2.trained.pt` and `qwen3-1.7b_to_4b.w2.trained.pt` in [loh0607/kv-switch-maps](https://huggingface.co/loh0607/kv-switch-maps)
 (training script: `exp9_train.py`; a free-Kaggle runner for Qwen3-1.7B -> 4B is in `kaggle/`).
 
 ## Results at a glance
