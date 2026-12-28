@@ -152,3 +152,16 @@ where the small 0.5B model itself is (35%): when the sender forgets, the transla
 63%, still above its big model re-reading (51.7%, which often refuses: "as an AI, I don't have access...") but below the
 small model's own 71.7%. Honest summary: long chats work for the same-width Qwen3 pair; narrower senders need training on
 longer chats. Files: results/recall_v2_{q25,smol}_filler12.json.
+
+Fix: train on longer chats. `exp9_train.py` got a `FILLMAX` option (recall items get 1..FILLMAX unrelated turns; default 3
+as before). Qwen2.5, warm start from the 3000-step maps, FILLMAX=12, 1000 steps, LR 3e-5 (6 min on a MacBook):
+
+| Qwen2.5-0.5B -> 1.5B | small own | big re-reads | trained 3000 steps (short chats) | + 1000 steps on long chats |
+|---|---|---|---|---|
+| 12 turns (795-1358 tokens) | 35% | 73.3% | 30% | **68.3%** |
+| 2 turns (118-357 tokens) | 66.7% | 70% | 66.7% | **70%** |
+
+So the long-chat drop was a training-data gap, not a hard limit: the translated cache now remembers far more than the
+small model itself (68.3% vs 35%) and is close to re-reading, with no loss on short chats. The earlier guess ("when the
+sender forgets, the translated cache forgets too") was wrong. Files: maps/qwen2.5-0.5b_to_1.5b.long.pt,
+results/recall_v2_q25_long_filler{12,2}.json.

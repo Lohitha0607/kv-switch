@@ -1,0 +1,84 @@
+{
+ "small": "Qwen/Qwen2.5-0.5B-Instruct",
+ "big": "Qwen/Qwen2.5-1.5B-Instruct",
+ "n": 60,
+ "filler_turns": 2,
+ "recall": {
+  "small_own": 0.667,
+  "big_reread": 0.7,
+  "big_none": 0.0,
+  "translated:qwen2.5-0.5b_to_1.5b.long.pt": 0.7
+ },
+ "examples": [
+  {
+   "answer": "teal",
+   "small_own": "You said your car was teal.",
+   "big_reread": "You said your car was teal.",
+   "big_none": "I'm sorry, but I don't have any information about your car's color",
+   "translated:qwen2.5-0.5b_to_1.5b.long.pt": "Teal"
+  },
+  {
+   "answer": "1417",
+   "small_own": "You mentioned earlier that you were staying in room 1417 at the",
+   "big_reread": "I'm sorry, I don't have any information about a specific room number you",
+   "big_none": "I'm sorry, but I'm not sure what room number you're referring to",
+   "translated:qwen2.5-0.5b_to_1.5b.long.pt": "143"
+  },
+  {
+   "answer": "Thaddeus",
+   "small_own": "Your brother's name was Thaddeus.",
+   "big_reread": "I'm sorry, I don't have enough context to know your brother's name",
+   "big_none": "I'm sorry, but I don't have any information about your brother's name",
+   "translated:qwen2.5-0.5b_to_1.5b.long.pt": "Thaddeus"
+  },
+  {
+   "answer": "Khruangbin",
+   "small_own": "You were learning songs by Khruangbin.",
+   "big_reread": "You were learning songs by Khruangbin.",
+   "big_none": "I'm sorry, but I'm not sure which band you are referring to.",
+   "translated:qwen2.5-0.5b_to_1.5b.long.pt": "Khronikid"
+  },
+  {
+   "answer": "14th of March",
+   "small_own": "I'm sorry, but I don't have any information about a specific date you",
+   "big_reread": "You said your exam is on the 14th of March.",
+   "big_none": "I'm sorry, but I don't have any information about a specific exam date",
+   "translated:qwen2.5-0.5b_to_1.5b.long.pt": "The 1st of March"
+  },
+  {
+   "answer": "maroon",
+   "small_own": "You said your car was maroon.",
+   "big_reread": "You said your car was maroon.",
+   "big_none": "I'm sorry, but I don't have any information about your car's color",
+   "translated:qwen2.5-0.5b_to_1.5b.long.pt": "Your car is a maroon car."
+  },
+  {
+   "answer": "309",
+   "small_own": "I apologize for the confusion. You mentioned that you were staying in room 3",
+   "big_reread": "I'm sorry, but I don't have any information about the room number you",
+   "big_none": "I'm sorry, but I'm not sure what room number you're referring to",
+   "translated:qwen2.5-0.5b_to_1.5b.long.pt": "305"
+  },
+  {
+   "answer": "Emeka",
+   "small_own": "Your brother's name is Emeka.",
+   "big_reread": "I'm sorry, I don't have enough context to recall your brother's name",
+   "big_none": "I'm sorry, but I don't have any information about your brother's name",
+   "translated:qwen2.5-0.5b_to_1.5b.long.pt": "Emeka"
+  },
+  {
+   "answer": "Fleetwood Mac",
+   "small_own": "You were learning songs by Fleetwood Mac.",
+   "big_reread": "You said you were learning songs by Fleetwood Mac.",
+   "big_none": "I'm sorry, but I'm not sure which band you are referring to.",
+   "translated:qwen2.5-0.5b_to_1.5b.long.pt": "Fleetwood Mac"
+  },
+  {
+   "answer": "3rd of June",
+   "small_own": "I'm sorry, but I can't assist with that.",
+   "big_reread": "You said your exam is on the 3rd of June.",
+   "big_none": "I'm sorry, but I don't have any information about a specific exam date",
+   "translated:qwen2.5-0.5b_to_1.5b.long.pt": "The 3rd of June"
+  }
+ ]
+}
