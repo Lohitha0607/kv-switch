@@ -135,4 +135,20 @@ Trained maps hold on chats up to ~1.4k tokens, longer than anything they were tr
 re-reading the chat. Checked the answers by hand (first 10 of the 12-turn run): they state only the right fact (e.g. "Your
 brother's name was **Emeka**."), no listing of every name; re-read misses are real confusions ("...a previous conversation
 where I mentioned a brother name..."). Caveat: the maps were trained on recall-style chats (state a fact, ask about it later),
-so they may favour stated facts more than a general-purpose switch would. Files: results/recall_v2_0.6b_1.7b_filler{6,12}.json.
+so they may favour stated facts more than a general-purpose switch would. This is likely the same effect as the Day 5 caveat
+(trained maps reach loss 1.64, below re-reading's 2.15): training on the big model's loss lets the maps act like a
+learned prompt, so beating re-read is partly that tuning, not only a faithful copy of the history. Files: results/recall_v2_0.6b_1.7b_filler{6,12}.json.
+
+Same 12-turn test on the narrower-cache pairs (3000-step trained maps, which got 66.7% and 80% at 2 turns):
+
+| pair | history tokens | small own | big re-reads | trained maps |
+|---|---|---|---|---|
+| Qwen3-0.6B -> 1.7B (same cache width) | 795-1358 | 61.7% | 71.7% | **96.7%** |
+| Qwen2.5-0.5B -> 1.5B (sender cache 2x narrower) | 795-1358 | 35% | 73.3% | **30%** (was 66.7% at 2 turns) |
+| SmolLM2-360M -> 1.7B (sender cache 6.4x narrower) | 806-1457 | 71.7% | 51.7% | 63.3% (was 80%) |
+
+So the long-chat result does NOT hold for every pair. Qwen2.5 falls apart (30%, wrong facts like "red" for "teal"), about
+where the small 0.5B model itself is (35%): when the sender forgets, the translated cache forgets too. SmolLM2 drops to
+63%, still above its big model re-reading (51.7%, which often refuses: "as an AI, I don't have access...") but below the
+small model's own 71.7%. Honest summary: long chats work for the same-width Qwen3 pair; narrower senders need training on
+longer chats. Files: results/recall_v2_{q25,smol}_filler12.json.
