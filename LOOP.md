@@ -56,3 +56,4 @@ item in the queue, update State and Log below.
 - 28 Dec 20:28 Qwen2.5 3000 steps (LR 3e-5, 15 min): recall v2 66.7% = re-read 70% / small own 66.7% (300 steps 16.7%, 1000 steps 45%). So a 2x wider receiver cache is NOT a hard limit: it just needs ~10x more training. Started SmolLM2 3000 steps LR 3e-5 (results/smol_*3k*) to test the 6.4x case.
 - 28 Dec 20:53 SmolLM2 3k training at step 1700/3000 (0.8 s/step, loss ~0.8). Recall follows.
 - 28 Dec 21:19 SmolLM2 3000 steps (LR 3e-5, 39 min): recall v2 80% (re-read 86.7%, small own 85%; 300 steps 48.3%, 1000 steps 51.7% at LR 1e-5). So even the 6.4x narrower sender cache works with longer training + higher LR. All 3 pairs now close to re-read. Next: update README/RESULTS (the 'needs equal KV width' limit is wrong), chart.
+- 28 Dec 21:58 Chart redrawn with all 4 pairs (assets/make_recall_chart.py), committed locally. Queue: nothing running; waiting on user 'push'.
